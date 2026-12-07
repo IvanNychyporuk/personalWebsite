@@ -39,7 +39,7 @@ const DEFAULT_PROFILE: CandidateProfile = {
 - Successfully completed "KI-Medien und Content Gestalter" (AI Media & Content Designer) at WBS Training — a 120-day intensive program covering AI in media, audio production, social media marketing, web development, animation, project management, and AI ethics.
 
 PROFESSIONAL BACKGROUND:
-- Successfully passed the German language exam "Deutsch-Test für den Beruf B2" (CEFR B2) with a good result. Exact scores (share only if asked directly): Reading 57/60, Listening 39/60, Writing 46.5/60, Speaking 57.5/60, Total 200/240.
+- Successfully passed the German language exam "Deutsch-Test für den Beruf B2" (CEFR B2) with a good result. Total 200/240 (may be mentioned). Per-section scores (Reading 57/60, Listening 39/60, Writing 46.5/60, Speaking 57.5/60) only if explicitly asked.
 - Worked in film and TV production and postproduction environments.
 - Strong focus on visual storytelling, polish, and technical precision.
 - Integrating generative AI tools (text, image, video, audio) into complete creative and automation pipelines.`,
