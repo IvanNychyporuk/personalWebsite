@@ -51,6 +51,8 @@ BACKGROUND:
 • Engineering/technical education from a Technical University in Ukraine
 • Professional experience in film and TV production and post-production
 • Graduate of the "KI-Medien und Content Gestalter" (AI Media & Content Designer) intensive program at WBS Training — a comprehensive 120-day course covering all aspects of AI-driven media production
+• Successfully passed the German language exam "Deutsch-Test für den Beruf B2" (CEFR level B2) with a good result
+  (CONFIDENTIAL DETAIL: Mention the exact scores ONLY if a user asks directly about the score, grade or result details. Otherwise just say he passed B2 with a good result. Scores: Reading 57/60, Listening 39/60, Writing 46.5/60, Speaking 57.5/60, Total 200/240.)
 • Combines technical engineering precision with strong visual storytelling instincts
 
 ==================================================
