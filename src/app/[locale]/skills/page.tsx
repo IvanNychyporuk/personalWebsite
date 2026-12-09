@@ -82,7 +82,7 @@ const VFX_TECHNIQUES_DE = [
 
 const LANGUAGES_EN = [
   "English (B2)",
-  "German (B1, improving)",
+  "German (B2)",
   "Ukrainian (native)",
   "Russian (native)",
 ];
@@ -91,7 +91,7 @@ const LANGUAGES_DE = [
   "Ukrainisch (Muttersprache)",
   "Russisch (Muttersprache)",
   "Englisch (B2)",
-  "Deutsch (B1, in Verbesserung)",
+  "Deutsch (B2)",
 ];
 
 export default async function SkillsPage({

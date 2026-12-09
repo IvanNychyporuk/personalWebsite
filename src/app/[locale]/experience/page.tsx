@@ -14,6 +14,20 @@ type TimelineItem = {
 
 const TIMELINE_EN: TimelineItem[] = [
   {
+    dates: "11/2023 – present",
+    title: "Freelance Compositing Artist",
+    place: "Trier, Germany",
+    type: "role",
+    bullets: ["Compositing, clean-up and VFX integration for film and advertising projects."],
+  },
+  {
+    dates: "06/2026 – 10/2026",
+    title: "German language qualification",
+    place: "Burgerservice, Trier",
+    type: "language",
+    bullets: ["Completed B2."],
+  },
+  {
     dates: "09/2025 – 03/2026",
     title: "KI Medien- und Content Gestalter (AI Media & Content Designer)",
     place: "WBS Training, Trier (Germany)",
@@ -23,13 +37,6 @@ const TIMELINE_EN: TimelineItem[] = [
       "Curriculum: AI project conception & development, AI in media development, AI text creation, AI image & video editing, audio & music production with AI, social media marketing, web development, computer animation, project management, AI ethics and legal aspects.",
       "Hands-on work with tools including ChatGPT, DALL-E, Claude Code, Adobe CC, Figma, and AI workflow automation.",
     ],
-  },
-  {
-    dates: "04/2025 – present",
-    title: "Adobe Photoshop (advanced)",
-    place: "Udemy (online)",
-    type: "training",
-    bullets: ["Advanced compositing, retouching, and print/digital design workflows."],
   },
   {
     dates: "08/2024 – 03/2025",
@@ -106,6 +113,20 @@ const TIMELINE_EN: TimelineItem[] = [
 
 const TIMELINE_DE: TimelineItem[] = [
   {
+    dates: "11/2023 – heute",
+    title: "Freelance Compositing Artist",
+    place: "Trier, Deutschland",
+    type: "role",
+    bullets: ["Compositing, Clean-up und VFX-Integration für Film- und Werbeprojekte."],
+  },
+  {
+    dates: "06/2026 – 10/2026",
+    title: "Deutschsprachliche Qualifikation",
+    place: "Burgerservice, Trier",
+    type: "language",
+    bullets: ["Abschluss B2."],
+  },
+  {
     dates: "09/2025 – 03/2026",
     title: "KI Medien- und Content Gestalter (AI Media & Content Designer)",
     place: "WBS Training, Trier (Deutschland)",
@@ -115,13 +136,6 @@ const TIMELINE_DE: TimelineItem[] = [
       "Lehrplan: KI-Projektkonzeption & -entwicklung, KI in der Medienentwicklung, KI-Texterstellung, KI-Bild- & Videobearbeitung, Audio- & Musikproduktion mit KI, Social-Media-Marketing, Webentwicklung, Computeranimation, Projektmanagement, KI-Ethik und rechtliche Aspekte.",
       "Praxis mit Tools wie ChatGPT, DALL-E, Claude Code, Adobe CC, Figma und KI-Workflow-Automatisierung.",
     ],
-  },
-  {
-    dates: "04/2025 – heute",
-    title: "Adobe Photoshop (fortgeschritten)",
-    place: "Udemy (online)",
-    type: "training",
-    bullets: ["Fortgeschrittenes Compositing, Retusche und Workflows für Print-/Digitaldesign."],
   },
   {
     dates: "08/2024 – 03/2025",
@@ -242,11 +256,13 @@ export default async function ExperiencePage({
                     <span className={expStyles.title}>{item.title}</span>
                     <span className={expStyles.place}>{item.place}</span>
                   </div>
-                  <ul className={styles.list}>
-                    {item.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
+                  {item.bullets.length > 0 ? (
+                    <ul className={styles.list}>
+                      {item.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               ))}
             </ol>
