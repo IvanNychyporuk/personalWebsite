@@ -7,9 +7,10 @@ import styles from './ImageCarousel.module.css';
 interface Props {
   images: string[];
   alts?: string[];
+  captions?: string[];
 }
 
-export default function ImageCarousel({ images, alts = [] }: Props) {
+export default function ImageCarousel({ images, alts = [], captions = [] }: Props) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
@@ -54,6 +55,12 @@ export default function ImageCarousel({ images, alts = [] }: Props) {
         onClick={e => e.stopPropagation()}
       />
 
+      {captions[index] && (
+        <p className={styles.lightboxCaption} onClick={e => e.stopPropagation()}>
+          {captions[index]}
+        </p>
+      )}
+
       <button
         className={`${styles.arrow} ${styles.arrowRight}`}
         onClick={e => { e.stopPropagation(); next(); }}
@@ -84,6 +91,7 @@ export default function ImageCarousel({ images, alts = [] }: Props) {
             aria-label={alts[i] || `Screenshot ${i + 1}`}
           >
             <img src={src} alt={alts[i] || `Screenshot ${i + 1}`} />
+            {captions[i] && <span className={styles.caption}>{captions[i]}</span>}
           </button>
         ))}
       </div>

@@ -1,0 +1,178 @@
+---
+title: "Code-Driven Motion Graphics"
+subtitle: "Event Opener for a Construction Brand"
+year: 2026
+pinned: true
+tags: ["video", "motion graphics", "procedural", "code", "sound"]
+summary: "A 45-second event opener built entirely in code: a German town assembles itself from a single line — procedural 3D architecture, scripted cameras and a soundtrack written in code, with no video generation and no 3D package."
+---
+
+<video controls playsInline preload="metadata" poster="/projects/code-motion-opener/poster.jpg" style={{width:'100%',borderRadius:'8px',margin:'0 0 24px'}}>
+  <source src="/projects/code-motion-opener/opener.mp4" type="video/mp4" />
+</video>
+
+A 45-second keynote opener for a fictional German construction company, GRUNDWERK. Every frame is rendered from code: procedural architecture, procedural textures, scripted cameras and typography. The soundtrack is code as well. No video generation model and no 3D software were used.
+
+
+## Context
+
+**Tools used:** Three.js · WebGL (headless Chrome) · Canvas 2D · Playwright · FFmpeg · Python (Pillow, NumPy) · VSCO 2 Community Edition samples (CC0) · Claude Code
+
+**Success metrics:**
+- Every frame is a pure function of the frame number: deterministic and re-renderable on its own.
+- Rich, recognisably German architecture instead of generic box buildings.
+- Titles stay on screen long enough to read.
+- Full HD with supersampling, rendered on a single consumer GPU.
+
+## The Brief
+
+- **Client (fictional):** GRUNDWERK, a construction company working at every scale, from private houses to industrial sites.
+- **Occasion:** an opener for a construction-expo keynote. On-screen text in English.
+- **Story:** "From one line to a city." Site line → private house → old-town district → industry → pack shot.
+- **Reference:** four 15-second flat 2D clips cut on a one-second grid (120 BPM).
+
+## Look Development: Three Iterations
+
+The reference clips were flat 2D graphics, so the look was developed in three steps:
+
+- **1 · Flat 2D vector** (the style of the reference clips). Rejected as too harsh and primitive for a construction brand.
+- **2 · Simple 3D volumes.** Rejected: the clean boxes read as anonymous post-war housing blocks (see below).
+
+<img src="/projects/code-motion-opener/look-v2-volumes.jpg" alt="Iteration 2: simple 3D volumes on a plinth" style={{maxWidth:'720px',margin:'16px auto 4px'}} />
+<p style={{textAlign:'center',fontSize:'13px',fontStyle:'italic',marginTop:0}}>Iteration 2 — simple 3D volumes. Clean, but anonymous.</p>
+
+- **3 · Detailed 3D diorama of German architecture.** Approved: Gründerzeit townhouses, Jugendstil, Fachwerk, 1930s streamline modern and Ruhr-style industry, with soft rounded forms, mouldings and ornament.
+
+The approved look was then tested in three colour variants. Petrol (left) became the single dominant colour of the film.
+
+![The approved look in three colour variants: petrol, terracotta, ochre](/projects/code-motion-opener/look-v3-colours.jpg)
+
+## Procedural Architecture Kit
+
+![Close-up check sheet of the kit](/projects/code-motion-opener/props-sheet.jpg)
+
+A single JavaScript module (about 1,400 lines) builds every building and prop from rounded primitives:
+- **Facades:** sash windows with glazing bars and pediments, shutters, French balconies, flower boxes, friezes with consoles and dentils, pilasters, erkers.
+- **Roofs:** mansards with dormers and iron cresting, stepped and scrolled gables, tiled saddle roofs, an onion-dome tower.
+- **Fachwerk:** St Andrew's crosses and "Mann" braces on every side, a sandstone ground floor, a hoist beam.
+- **Industry:** a headframe with turning sheaves, a riveted gasometer, a steel-frame hall, a brick chimney, a conveyor gallery, rolling stock.
+- **Street life:** lanterns, an advertising column, a fountain, benches, bicycles, café sets, trees, a beetle and a classic van.
+- **Materials:** plaster, rusticated stone, brick, tiles, cobbles, asphalt and paving, all generated on canvas at runtime with bump maps.
+- **Performance:** static buildings are merged per material, which brings a frame down to about 3 seconds.
+
+## The City: Real Core, Drawn Surroundings
+
+![The finished core of the town](/projects/code-motion-opener/still-07-city.jpg)
+
+- **Real core.** A street row, a square, side rows, infill blocks, a building site and the colliery.
+- **One street grid, two layers.** In the core: asphalt with granite gutters and centre markings, raised sidewalks, kerbs and zebra crossings. Beyond it: the same streets as white line drawing out to the horizon.
+- **No hard edges.** The real streets fade into the drawing through a radial shader mask.
+- **Outlines first.** Every building appears as an outline, then grows or drops into place.
+
+![Pull-back: the real core fades into the drawn city](/projects/code-motion-opener/still-08-pullback.jpg)
+
+## Shot Design
+
+The opener is cut into seven shots. Each one builds a single part of the story and ends on its title, so the viewer always sees the building first and the words second.
+
+| # | Time | Camera | Action |
+|---|---|---|---|
+| 1 | 0–8 s | 180° orbit, workshop plinth | The title comes first, then the Fachwerk house is drawn as a blueprint and assembles floor by floor |
+| 2 | 8–13 s | City, slow push | The finished house drops into its slot with a dust ring; "Homes" |
+| 3 | 13–19 s | 360° orbit | The corner house builds up to its copper dome; "Built to last" |
+| 4 | 19–24 s | City, telephoto | The corner house lands; "Old town. New life." |
+| 5 | 24–31 s | Orbit | The colliery assembles and the headframe sheaves start turning; "Industry" |
+| 6 | 31–40 s | Long rise with a quarter turn | The core finishes growing, the drawn city spreads to the horizon; "From one line to a city" |
+| 7 | 39–45 s | Pack shot after a soft dissolve | The logo assembles; GRUNDWERK |
+
+## Workflow: Storyboard Before Every Render
+
+<img src="/projects/code-motion-opener/storyboard.jpg" alt="Key-frame storyboard of the final cut" style={{maxWidth:'720px',margin:'16px auto'}} />
+
+- **Approval gate.** Every change is reviewed on a labelled key-frame sheet, with frames rendered individually in seconds, before a full render.
+- **Feedback rounds:**
+  - more detail on every building;
+  - clear carriageways and sidewalks;
+  - a denser street grid in the drawing;
+  - infill for empty blocks;
+  - headframe ropes attached to their sheaves;
+  - a full retime.
+- **Retimed for readability.** The build plays first, the title arrives when the build is nearly done, and the finished shot holds for 2–3 s. The opener grew from 28 to 45 s.
+
+## Rendering Pipeline
+
+- **Scene contract:** each scene is one HTML file exposing `renderFrame(n)`.
+- **Capture:** a Node script drives installed Chrome through Playwright, captures every frame from the canvas and pipes the frames into FFmpeg.
+- **Image quality:** 2× supersampling, GTAO ambient occlusion, soft VSM shadows and neutral tone mapping. Typography, grain and vignette are drawn on a 2D canvas over the WebGL image.
+- **Render time:** 1,080 frames (45 s at 24 fps) in about 9 minutes on an RTX 5060 Ti.
+
+## Sound Design
+
+- **Sound effects.** Synthesised in Python with NumPy and placed on the animation timeline:
+  - pencil strokes while the blueprint draws on;
+  - a soft pop for each group of parts, timed from the scene's own animation data;
+  - a rush of air as each building falls, then a layered landing: low thump, crunch, settling gravel and dust;
+  - gusts of wind on the cuts, and distant landings as the city grows.
+- **What was cut.** The first pass sounded cartoonish, with pitched knocks and chimes. Assembly knocks, the winding-engine hum and every sound on the logo were removed; the pack shot plays with music only.
+- **Music.** Four directions were written in code, from marimba minimalism to a drum-machine track. The final one is the simplest: a soft upright piano in broken chords at 60 BPM, a faint pad, and a quiet sine bass from the industry shot on, with the final chord landing as the logo appears. Samples from VSCO 2 Community Edition (CC0).
+- **Mix.** Small details are lifted against the landings so they stay audible under the music. Loudness is normalised for the web.
+
+## Outcome
+
+<p style={{textAlign:'center',fontSize:'12px',fontWeight:600,letterSpacing:'0.12em',textTransform:'uppercase',color:'var(--tm)',margin:'8px 0 12px'}}>Production pipeline</p>
+
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'10px',margin:'0 0 24px'}}>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>01</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Brief</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Fictional client, story, reference</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>02</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Look development</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>3 iterations to the diorama look</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>03</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Architecture kit</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Procedural buildings and props</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>04</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>City</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Real core + drawn surroundings</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>05</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Shot design</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>7 shots, 45 seconds</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>06</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Storyboard rounds</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Feedback before every render</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>07</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Retime</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Build first, then readable titles</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>08</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Render</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>1,080 frames in about 9 minutes</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.08em',color:'var(--accent)'}}>09</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Sound</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Music and effects written in code</div>
+  </div>
+</div>
+
+**Key takeaways:**
+- Code-only motion graphics can reach diorama-level detail when the asset library is procedural and merged for speed.
+- Deterministic frames make iteration cheap: any frame renders on its own, in seconds.
+- Reviewing storyboards before rendering keeps feedback loops short.
+- Readability is a timing problem, not a layout problem: animation first, then text, then time to read it.
+
+✓ 45 s opener · ✓ Full HD · ✓ Procedural German architecture · ✓ No video generation · ✓ Music & SFX made in code

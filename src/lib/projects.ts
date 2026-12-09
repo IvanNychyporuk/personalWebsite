@@ -8,9 +8,12 @@ import type { Locale } from "@/lib/i18n";
 
 export type ProjectFrontmatter = {
   title: string;
+  subtitle?: string;
   year?: number;
   tags?: string[];
   summary?: string;
+  /** Pinned projects are listed first on the projects page. */
+  pinned?: boolean;
 };
 
 export type ProjectIndexItem = ProjectFrontmatter & {
@@ -51,11 +54,15 @@ export async function getAllProjects(locale: Locale): Promise<ProjectIndexItem[]
           year: typeof data.year === "number" ? data.year : undefined,
           tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
           summary: typeof data.summary === "string" ? data.summary : "",
+          pinned: data.pinned === true,
         } satisfies ProjectIndexItem;
       })
   );
 
-  items.sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+  items.sort(
+    (a, b) =>
+      Number(b.pinned) - Number(a.pinned) || (b.year ?? 0) - (a.year ?? 0)
+  );
   return items;
 }
 
@@ -74,6 +81,7 @@ export async function getProjectSource(
       source: parsed.content,
       frontmatter: {
         title: data.title ?? slug,
+        subtitle: typeof data.subtitle === "string" ? data.subtitle : undefined,
         year: typeof data.year === "number" ? data.year : undefined,
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
         summary: typeof data.summary === "string" ? data.summary : "",

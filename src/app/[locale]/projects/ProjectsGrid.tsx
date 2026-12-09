@@ -17,6 +17,7 @@ const PROJECT_IMAGES: Record<string, string> = {
   "ai-music-production": "/projects/kiaumu/mixing-mastering.jpg",
   "ai-news-dashboard":   "/projects/kiwebe/cover.jpeg",
   "ai-social-media":     "/projects/kisome/foggy_winter.png",
+  "code-motion-opener":  "/projects/code-motion-opener/card-old-town.jpg",
   "investigator-game":   "/projects/kicosp/slide-01.jpg",
   "sample-ai-workflow":  "/projects/kibild/HEAD-AND-SHOULDERS PORTRAIT.jpg",
   "vfx-showreel":        "/projects/mvac/VFXtitle.png",

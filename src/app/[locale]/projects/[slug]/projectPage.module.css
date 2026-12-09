@@ -15,6 +15,16 @@
   letter-spacing: -0.03em;
   margin: 10px 0 10px;
   color: var(--tp);
+  line-height: 1.1;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 10px;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .meta {

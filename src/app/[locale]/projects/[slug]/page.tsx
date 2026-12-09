@@ -57,7 +57,14 @@ export default async function ProjectPage({
         <div className={styles.top}>
           <div>
             <p className="kicker">Project</p>
-            <h1 className={styles.title}>{project.frontmatter.title}</h1>
+            <h1 className={styles.title}>
+              {project.frontmatter.title}
+              {project.frontmatter.subtitle ? (
+                <span className={styles.subtitle}>
+                  {project.frontmatter.subtitle}
+                </span>
+              ) : null}
+            </h1>
             <div className={styles.meta}>
               {project.frontmatter.year ? (
                 <span>{project.frontmatter.year}</span>
