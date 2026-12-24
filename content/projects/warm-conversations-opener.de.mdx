@@ -1,0 +1,252 @@
+---
+title: "Warm Conversations"
+subtitle: "Animierter Podcast-Opener aus Code"
+year: 2026
+pinned: true
+date: "2026-12-24"
+tags: ["video", "motion graphics", "animation", "code", "sound"]
+summary: "Ein 24-sekündiger animierter Opener für einen Podcast: eine fliegende Kamera, zehn illustrierte Welten und ein Küchenjazz-Soundtrack. Gebaut aus stehenden Figurenzeichnungen und Code, ohne Videogenerierung und ohne Animationssoftware."
+---
+
+<video controls playsInline preload="metadata" poster="/projects/warm-conversations-opener/poster.jpg" style={{width:'100%',borderRadius:'8px',margin:'0 0 24px'}}>
+  <source src="/projects/warm-conversations-opener/opener.mp4" type="video/mp4" />
+</video>
+
+Ein 24-sekündiger Opener für „Warm Conversations", einen YouTube-Podcast, in dem zwei Frauen über Leben, Beziehungen, Psychologie und Erziehung sprechen. Ausgangspunkt war ein Satz stehender Figurenzeichnungen. Alles andere ist Code: die Welten, die Kamera, die Schrift, die Animation und der Soundtrack.
+
+
+## Kontext
+
+**Eingesetzte Tools:** Canvas 2D (Headless Chrome) · JavaScript · Playwright · FFmpeg · Python (NumPy, Pillow) · Samples aus VSCO 2 Community Edition und VCSL (CC0) · Claude Code
+
+**Erfolgskriterien:**
+- Fröhlich und warm, ohne wie eine Kindersendung zu wirken.
+- Etwa alle zwei Sekunden ein neuer Ort, Blickwinkel und eine neue Stimmung.
+- Die Gastgeberinnen bleiben erkennbar und bewegen sich ruhig.
+- Full HD mit 60 fps.
+
+## Das Briefing
+
+- **Format:** YouTube, 16:9, höchstens eine halbe Minute, mit Ton.
+- **Thema:** Gespräche unter Erwachsenen über Leben und Beziehungen. Kinder kommen nur in einer Einstellung vor, eine Sekunde lang.
+- **Ton:** lustig, häuslich, ein wenig märchenhaft.
+- **Ablauf:** kein Video, auch kein Test, bevor das Storyboard freigegeben ist.
+
+## Schritt 1: Die Assets
+
+![Mimik- und Posenbögen der beiden Gastgeberinnen](/projects/warm-conversations-opener/character-sheets.jpg)
+
+- **Was vorlag.** Sechs Bögen mit stehenden Zeichnungen: Drehansichten, acht Gesichtsausdrücke und sechs Posen pro Figur.
+- **Ein Baukasten.** 79 weitere Teile auf transparenten Bögen: Köpfe, Haare, Augen, Brauen, Münder, Oberkörper, Arme und Hände.
+- **Was fehlte.** Kein Rig, keine Hintergründe, keine Requisiten. Die Bögen sind 1536 × 1024 px groß, zu klein für Nahaufnahmen in Full HD.
+- **Freistellen.** Ein Python-Skript löst jede Pose vom Papier, auch in den Lücken zwischen losen Haarsträhnen.
+- **Aufbereitung.** Ein Filter für Strichzeichnungen vergrößert die Bilder auf das Vierfache: Er glättet entlang jeder Linie, schärft quer dazu und entfernt die Papierstruktur. Ein KI-Upscaler kam nicht zum Einsatz.
+
+![Ein Detail im Originalbogen und im fertigen 4x-Sprite](/projects/warm-conversations-opener/line-art-cleanup.jpg)
+
+<a href="/projects/warm-conversations-opener/character-parts.jpg" target="_blank" rel="noopener" style={{display:'block',textDecoration:'none',margin:'16px 0 0'}}><img src="/projects/warm-conversations-opener/character-parts.jpg" alt="Der Baukasten mit Einzelteilen, die im Film verwendeten sind umrahmt" style={{width:'100%',maxWidth:'min(820px, 100%)',margin:'0 auto'}} /></a>
+<p style={{textAlign:'center',fontSize:'13px',fontStyle:'italic',marginTop:'4px'}}>Der Baukasten. Umrahmt: die im Film verwendeten Teile (zum Vergrößern anklicken)</p>
+
+- **Posen statt Gliederpuppe.** Die Teile waren für ein Cut-out-Rig gedacht. Die fertigen Posen hatten mehr Charakter als ein aus Einzelteilen montiertes Gesicht, deshalb bewegt der Film ganze Zeichnungen. Aus dem Baukasten stammen nur die Unterarme und Hände der Tisch-Einstellung.
+- **Drei Sprites wurden neu kombiniert.** Unterarm und Hand wurden zu einem Arm ohne Gelenk. Für das Schlussbild wurden die Augen ersetzt, damit die beiden in die Kamera schauen. Die Haare wurden abgetrennt, damit sie über den Umhang fallen.
+
+![Für den Film neu kombinierte Sprites](/projects/warm-conversations-opener/sprites-recombined.jpg)
+
+## Schritt 2: Das Storyboard
+
+<a href="/projects/warm-conversations-opener/storyboard-v1-rejected.jpg" target="_blank" rel="noopener" style={{display:'block',textDecoration:'none',margin:'16px 0 0'}}><img src="/projects/warm-conversations-opener/storyboard-v1-rejected.jpg" alt="Erstes Storyboard, verworfen" style={{width:'100%',maxWidth:'min(820px, 100%)',margin:'0 auto'}} /></a>
+<p style={{textAlign:'center',fontSize:'13px',fontStyle:'italic',marginTop:'4px'}}>Version 1, verworfen (zum Vergrößern anklicken)</p>
+
+- **Version 1: verworfen.** Beide sitzen an einem Tisch, und der Dampf aus ihren Tassen zeichnet die Themen. Die Idee war klar, aber neun Bilder in einem Raum wirkten eintönig.
+- **Version 2: freigegeben.** Eine Kamera fliegt durch zehn verschiedene Welten. Jede hat ihren eigenen Ort, Blickwinkel, ihre eigene Emotion und Farbpalette. Die beiden sind meist allein zu sehen, so zählt jede Begegnung.
+
+**Das freigegebene Storyboard, Bild für Bild.** Die Zeiten sind die des fertigen Films.
+
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(400px, 100%),1fr))',gap:'12px',margin:'16px 0 24px'}}>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-01.jpg" alt="Abendliche Stadt, ein warmes Fenster" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>1 · 0–2 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Abendliche Stadt, ein warmes Fenster</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: Durch die Scheibe</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-02.jpg" alt="Küche, ein Winken zur Begrüßung" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>2 · 2–4 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Küche, ein Winken zur Begrüßung</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: Reißschwenk zur Decke</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-03.jpg" alt="Tisch von oben, zwei Tassen" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>3 · 4–6 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Tisch von oben, zwei Tassen</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: Sprung in die blaue Tasse</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-04.jpg" alt="Ein Meer aus Tee" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>4 · 6–8,5 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Ein Meer aus Tee</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: Eine Teewelle deckt das Objektiv zu</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-05.jpg" alt="Im Kopf: Zahnräder, Uhren, ein Knäuel" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>5 · 8,5–10,5 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Im Kopf: Zahnräder, Uhren, ein Knäuel</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: Reißschwenk zur Seite</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-06.jpg" alt="Kinder: eine Explosion aus Spielzeug" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>6 · 10,5–11,5 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Kinder: eine Explosion aus Spielzeug</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: Eine Gummiente füllt das Bild</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-07.jpg" alt="Superheldin über den Dächern" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>7 · 11,5–13,5 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Superheldin über den Dächern</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: In eine Wolke, es wird Nacht</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-08.jpg" alt="Hof bei Nacht, ein Schnurtelefon" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>8 · 13,5–15,5 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Hof bei Nacht, ein Schnurtelefon</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: In das rechte Fenster</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-09.jpg" alt="Sofa, ein Witz und ein Lachanfall" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>9 · 15,5–19 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Sofa, ein Witz und ein Lachanfall</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: Durch das Fenster hinaus</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/board-10.jpg" alt="Wieder die Stadt, Dampf schreibt den Titel" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>10 · 19–24 s</div>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Wieder die Stadt, Dampf schreibt den Titel</div>
+      <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ausgang: Ende</div>
+    </div>
+  </div>
+</div>
+
+## Schritt 3: Der Bau der Welten
+
+<a href="/projects/warm-conversations-opener/layers-sea.jpg" target="_blank" rel="noopener" style={{display:'block',textDecoration:'none',margin:'16px 0 0'}}><img src="/projects/warm-conversations-opener/layers-sea.jpg" alt="Das Meer aus Tee, Ebene für Ebene" style={{width:'100%',maxWidth:'min(820px, 100%)',margin:'0 auto'}} /></a>
+<p style={{textAlign:'center',fontSize:'13px',fontStyle:'italic',marginTop:'4px'}}>Das Meer aus Tee, Ebene für Ebene (zum Vergrößern anklicken)</p>
+
+- **In Code gezeichnet.** Häuser, Küche, Meer, Spielzeug, Wolken und die Katze stammen aus einem Zeichen-Kit, das Kontur und Farben der Figuren übernimmt.
+- **Tiefe.** Jede Welt ist ein Stapel flacher Ebenen. Bei jeder Kamerabewegung bewegt sich jede Ebene in ihrem eigenen Tempo, und unscharfe Objekte ziehen dicht am Objektiv vorbei.
+- **Portale.** Ein Fenster oder eine Tasse zeigt die nächste Welt bereits live, bevor die Kamera hineinfliegt.
+- **Eigene Schrift.** Der Titel ist ein für dieses Projekt gezeichnetes Linienalphabet, so lassen sich die Buchstaben Strich für Strich schreiben.
+
+<a href="/projects/warm-conversations-opener/layers-hero.jpg" target="_blank" rel="noopener" style={{display:'block',textDecoration:'none',margin:'16px 0 0'}}><img src="/projects/warm-conversations-opener/layers-hero.jpg" alt="Die Superheldin, Ebene für Ebene" style={{width:'100%',maxWidth:'min(820px, 100%)',margin:'0 auto'}} /></a>
+<p style={{textAlign:'center',fontSize:'13px',fontStyle:'italic',marginTop:'4px'}}>Die Superheldin, Ebene für Ebene (zum Vergrößern anklicken)</p>
+
+## Schritt 4: Animation und Feedbackrunden
+
+- **Ruhige Figuren.** Im ersten Render zitterten die Figuren und wechselten abrupt die Pose. Jetzt atmen und wiegen sie sich langsam, Posen wechseln außerhalb des Bildes. Der einzige verbliebene Sprung ist das überraschte Gesicht in der Spielzeug-Einstellung.
+- **Weiche Schwenks.** Bei 30 fps ruckelten langsame Kamerafahrten. Die finale Fassung läuft mit 60 fps und Bewegungsunschärfe in jedem Bild, gemittelt aus 5 bis 18 Zwischenbildern.
+- **Fokus auf die Gesichter.** Die Hintergründe wirkten schärfer als die Figuren. Die Sprites bekamen klarere Kanten, die Hintergründe in Nahaufnahmen eine leichte Unschärfe.
+- **Der Umhang.** Er schien hinter dem Kopf herauszuwachsen. Jetzt ist er ein einziges Tuch, das von der Schließe über die Schulter in den Wind läuft.
+- **Die Hände.** Unterarm und Hand waren zwei Teile mit sichtbarem Gelenk und lagen über dem Ärmel. Jetzt ist jeder Arm eine Zeichnung, und der Ärmel liegt darüber.
+
+![Der Umhang vorher und nachher](/projects/warm-conversations-opener/fix-cape.jpg)
+![Die Hände vorher und nachher](/projects/warm-conversations-opener/fix-hands.jpg)
+
+Solche Korrekturen wurden zuerst an einem einzelnen Standbild freigegeben. Erst danach wurde das Video neu gerendert.
+
+## Schritt 5: Ton
+
+- **Küchenjazz.** Klavier, gezupfter Kontrabass und Vibraphon bei 120 BPM, in Python komponiert und mit CC0-Samples gespielt. Die Bildschnitte liegen auf dem Takt.
+- **Ein Motiv für den Namen.** Fünf Töne entsprechen den fünf Silben von „Warm Conversations" und kehren wieder, wenn der Titel geschrieben wird.
+- **Soundeffekte.** Ein Wasserkessel, Tassen, Wellen, eine tickende Uhr, Popcorn und eine Gummiente.
+- **Was gestrichen wurde.** Besen klangen unsauber, Becken kamen und gingen zu laut. Geblieben ist nur eine leise, gleichmäßige Hi-Hat.
+
+## Render-Pipeline
+
+- **Szenenvertrag:** Der ganze Film ist eine HTML-Datei mit einer Funktion `renderFrame(n)`. Jedes Bild hängt nur von seiner Nummer ab und lässt sich einzeln rendern.
+- **Aufnahme:** Ein Node-Skript steuert Chrome über Playwright und leitet den Canvas an FFmpeg weiter.
+- **Tempo:** 1.440 Bilder in rund 4 Minuten, in sechs parallelen Teilen, auf einer RTX 5060 Ti. Bei einer Korrektur wird nur die betroffene Einstellung neu gerendert.
+
+## Ergebnis
+
+Zwei Bilder aus dem fertigen Film: die beiden endlich zusammen auf dem Sofa und das Schlussbild mit dem Titel.
+
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(300px, 100%),1fr))',gap:'12px',margin:'16px 0 24px'}}>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/still-sofa.jpg" alt="Zusammen auf dem Sofa" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Zusammen auf dem Sofa</div>
+    </div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.06)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',overflow:'hidden'}}>
+    <img src="/projects/warm-conversations-opener/still-title.jpg" alt="Schlussbild" style={{width:'100%',borderRadius:0,margin:0}} />
+    <div style={{padding:'10px 14px 12px'}}>
+      <div style={{fontWeight:600,color:'var(--tp)',margin:'2px 0'}}>Schlussbild</div>
+    </div>
+  </div>
+</div>
+
+<p style={{textAlign:'center',fontSize:'12px',fontWeight:600,letterSpacing:'0.12em',textTransform:'uppercase',color:'var(--tm)',margin:'8px 0 12px'}}>Produktions-Pipeline</p>
+
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(220px, 100%),1fr))',gap:'10px',margin:'0 0 24px'}}>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>01</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Figurenzeichnungen</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Stehende Posen und ein Baukasten</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>02</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Aufbereitung</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Freistellen und 4×-Linienfilter</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>03</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Storyboard</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>2 Versionen, die zweite freigegeben</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>04</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Zehn Welten</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ebenen-Szenen in Code gezeichnet</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>05</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Animation</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Ruhige Figuren, 60 fps, Bewegungsunschärfe</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>06</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Freigabe am Standbild</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Korrekturen vor dem Render</div>
+  </div>
+  <div style={{background:'rgba(212,144,58,0.08)',border:'1px solid rgba(120,70,20,0.12)',borderRadius:'10px',padding:'14px 16px'}}>
+    <div style={{fontSize:'12px',fontWeight:600,letterSpacing:'0.06em',color:'var(--accent)'}}>07</div>
+    <div style={{fontWeight:600,color:'var(--tp)',margin:'4px 0 2px'}}>Ton</div>
+    <div style={{fontSize:'13px',lineHeight:1.45,color:'var(--ts)'}}>Küchenjazz in Code komponiert</div>
+  </div>
+</div>
+
+**Wichtigste Erkenntnisse:**
+- Eine Handvoll stehender Posen reicht für einen lebendigen Film, wenn Kamera und Welten die Bewegung übernehmen.
+- Ein verworfenes Storyboard ist billig. Ein verworfener Render nicht.
+- Kleine, ruhige Bewegungen lassen gezeichnete Figuren lebendiger wirken als ständige Aktion.
+- Ein einzelnes Standbild klärt die meisten Korrekturen, bevor überhaupt gerendert wird.
+
+✓ 24-s-Opener · ✓ Full HD, 60 fps · ✓ Keine Videogenerierung · ✓ Musik in Code komponiert

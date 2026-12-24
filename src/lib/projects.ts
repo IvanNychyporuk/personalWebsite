@@ -14,6 +14,8 @@ export type ProjectFrontmatter = {
   summary?: string;
   /** Pinned projects are listed first on the projects page. */
   pinned?: boolean;
+  /** ISO date (YYYY-MM-DD); orders projects within the same pin state. */
+  date?: string;
 };
 
 export type ProjectIndexItem = ProjectFrontmatter & {
@@ -55,13 +57,16 @@ export async function getAllProjects(locale: Locale): Promise<ProjectIndexItem[]
           tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
           summary: typeof data.summary === "string" ? data.summary : "",
           pinned: data.pinned === true,
+          date: typeof data.date === "string" ? data.date : undefined,
         } satisfies ProjectIndexItem;
       })
   );
 
   items.sort(
     (a, b) =>
-      Number(b.pinned) - Number(a.pinned) || (b.year ?? 0) - (a.year ?? 0)
+      Number(b.pinned) - Number(a.pinned) ||
+      (b.date ?? "").localeCompare(a.date ?? "") ||
+      (b.year ?? 0) - (a.year ?? 0)
   );
   return items;
 }

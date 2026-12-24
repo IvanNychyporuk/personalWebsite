@@ -21,6 +21,7 @@ const PROJECT_IMAGES: Record<string, string> = {
   "investigator-game":   "/projects/kicosp/slide-01.jpg",
   "sample-ai-workflow":  "/projects/kibild/HEAD-AND-SHOULDERS PORTRAIT.jpg",
   "vfx-showreel":        "/projects/mvac/VFXtitle.png",
+  "warm-conversations-opener": "/projects/warm-conversations-opener/card-sofa.jpg",
 };
 
 export function ProjectsGrid({
