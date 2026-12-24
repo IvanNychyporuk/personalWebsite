@@ -64,6 +64,7 @@ export type Dictionary = {
     lead: string;
     placeholderTitle: string;
     placeholderBody: string;
+    placeholderCta: string;
   };
   impressum: {
     title: string;

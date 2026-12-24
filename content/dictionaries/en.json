@@ -64,8 +64,9 @@
   "aiAssistant": {
     "title": "AI Assistant",
     "lead": "Ask about my skills, projects, or how I work. The assistant can answer questions and connect you with me directly.",
-    "placeholderTitle": "Coming soon",
-    "placeholderBody": "This is a reserved space for the chatbot UI. For now, please reach out via email or LinkedIn."
+    "placeholderTitle": "Taking a short break",
+    "placeholderBody": "The AI Assistant is paused for now and will be back soon. In the meantime, I'm happy to answer your questions directly.",
+    "placeholderCta": "Contact me"
   },
   "impressum": {
     "title": "Impressum",

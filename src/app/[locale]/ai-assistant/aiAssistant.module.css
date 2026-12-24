@@ -45,8 +45,14 @@
 
 .placeholderBody {
   color: var(--ts);
-  margin: 0;
+  margin: 0 auto;
+  max-width: 520px;
   line-height: 1.6;
+}
+
+.placeholderCta {
+  margin-top: 24px;
+  text-decoration: none;
 }
 
 @media (max-width: 768px) {

@@ -64,8 +64,9 @@
   "aiAssistant": {
     "title": "KI Assistent",
     "lead": "Fragen Sie nach meinen Fähigkeiten, Projekten oder meiner Arbeitsweise. Der Assistent beantwortet Fragen und stellt bei Bedarf direkten Kontakt her.",
-    "placeholderTitle": "Bald verfügbar",
-    "placeholderBody": "Dieser Bereich ist für die Chatbot-Oberfläche reserviert. Bitte kontaktieren Sie mich vorerst per E-Mail oder LinkedIn."
+    "placeholderTitle": "Kurze Pause",
+    "placeholderBody": "Der KI-Assistent ist derzeit pausiert und bald wieder verfügbar. Bis dahin beantworte ich Ihre Fragen gern persönlich.",
+    "placeholderCta": "Kontakt aufnehmen"
   },
   "impressum": {
     "title": "Impressum",
