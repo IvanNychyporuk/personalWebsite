@@ -1,20 +1,21 @@
 import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig(({ mode }) => {
-    const env = loadEnv(mode, '.', '');
+// No API key is injected into the browser bundle anymore.
+// Gemini is called through the website's server routes (/api/chat, /api/tts).
+// For local dev of this app alone, run the Next.js dev server (web/, port 3000) too.
+export default defineConfig(() => {
     return {
       base: '/chatbot/',
       server: {
         port: 5173,
         host: '0.0.0.0',
+        proxy: {
+          '/api': 'http://localhost:3000',
+        },
       },
       plugins: [react()],
-      define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY || process.env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY || process.env.GEMINI_API_KEY)
-      },
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),

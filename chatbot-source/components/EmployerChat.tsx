@@ -213,7 +213,7 @@ const EmployerChat: React.FC<EmployerChatProps> = ({ profile, greetingText, gree
     setInput('');
     setIsTyping(true);
     try {
-      const response = await sendMessageToGemini([...messages, userMsg], text, profile);
+      const response = await sendMessageToGemini([...messages, userMsg], text);
       let clean = response;
       if (response.includes('[DIRECT_MESSAGE]')) {
         clean = response.replace('[DIRECT_MESSAGE]', '').trim();
