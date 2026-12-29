@@ -1,0 +1,143 @@
+.banner {
+  --x: 70%;
+  --y: 40%;
+  --light: 270px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 440px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 14px 40px rgba(120, 70, 20, 0.14);
+  text-decoration: none;
+}
+
+.banner:hover {
+  text-decoration: none;
+}
+
+.banner:focus-visible {
+  outline: 3px solid var(--tp);
+  outline-offset: 3px;
+}
+
+.pale,
+.color,
+.scrim {
+  position: absolute;
+  inset: 0;
+}
+
+/* The same artwork twice: a pale cream version and the full-colour one */
+.pale,
+.color {
+  background-position: center;
+  background-size: cover;
+}
+
+.pale {
+  background-image: url("/home/projects-pale.jpg");
+}
+
+.color {
+  background-image: url("/home/projects-color.jpg");
+  mask-image: radial-gradient(
+    circle var(--light) at var(--x) var(--y),
+    #000 0%,
+    rgba(0, 0, 0, 0.95) 45%,
+    rgba(0, 0, 0, 0.4) 75%,
+    transparent 100%
+  );
+}
+
+/* Keeps the text readable when the colour passes behind it */
+.scrim {
+  background: linear-gradient(to right, rgba(250, 244, 236, 0.94) 22%, transparent 44%);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 420px;
+  padding: 0 48px;
+}
+
+.kicker {
+  color: #8A5A1C;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 12px 0 28px;
+  color: var(--tp);
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--tp);
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 160ms ease;
+}
+
+.cta svg {
+  transition: transform 220ms ease;
+}
+
+.banner:hover .cta {
+  background: #E9AE5C;
+}
+
+.banner:hover .cta svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .banner {
+    --light: 150px;
+    align-items: flex-end;
+    height: 460px;
+  }
+
+  .pale,
+  .color {
+    background-position: 43% center;
+  }
+
+  .scrim {
+    background: linear-gradient(to top, rgba(250, 244, 236, 0.97) 30%, rgba(250, 244, 236, 0.8) 44%, transparent 64%);
+  }
+
+  .content {
+    padding: 0 22px 26px;
+  }
+
+  .title {
+    margin: 10px 0 20px;
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta svg {
+    transition: none;
+  }
+}

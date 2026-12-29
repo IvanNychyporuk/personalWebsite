@@ -20,6 +20,8 @@ export type Dictionary = {
     profileKicker: string;
     profileTitle: string;
     profileBody: string;
+    showcaseTitle: string;
+    showcaseCta: string;
     highlightsKicker: string;
     highlightsTitle: string;
     highlight1Badge: string;

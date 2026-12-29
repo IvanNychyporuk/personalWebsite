@@ -4,6 +4,7 @@ import { isLocale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import styles from "./site.module.css";
 import { HeroBanner } from "@/components/HeroBanner";
+import { ProjectsTeaser } from "@/components/ProjectsTeaser";
 
 export default async function HomePage({
   params,
@@ -32,14 +33,20 @@ export default async function HomePage({
             </h2>
             <p className={styles.itemBody}>{dict.home.profileBody}</p>
             <div style={{ marginTop: 12, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link className="button buttonPrimary" href={`/${locale}/projects`}>
-                {dict.home.heroCtaPrimary}
-              </Link>
               <Link className="button" href={`/${locale}/contact`}>
                 {dict.home.heroCtaSecondary}
               </Link>
             </div>
           </div>
+        </section>
+
+        <section className={styles.section}>
+          <ProjectsTeaser
+            href={`/${locale}/projects`}
+            kicker={dict.nav.projects}
+            title={dict.home.showcaseTitle}
+            cta={dict.home.showcaseCta}
+          />
         </section>
 
         {/* Highlights */}
