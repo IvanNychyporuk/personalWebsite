@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Sans, Libre_Caslon_Display } from "next/font/google";
+import { IBM_Plex_Sans, Libre_Caslon_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import { BlobBackground } from "@/components/BlobBackground";
 import "./globals.css";
@@ -10,9 +11,10 @@ const sans = IBM_Plex_Sans({
   variable: "--font-sans",
 });
 
-const serif = Fraunces({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+// Self-hosted: Google can serve Fraunces from URLs that break the Next.js build
+const serif = localFont({
+  src: "./fonts/fraunces-latin.woff2",
+  weight: "100 900",
   variable: "--font-serif",
 });
 
